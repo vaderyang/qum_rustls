@@ -1,0 +1,23 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.96.0
+          components: rustfmt, clippy
+      - name: fmt
+        run: cargo fmt --check
+      - name: test
+        run: cargo test
+      - name: examples
+        run: cargo build --examples
+      - name: clippy
+        run: cargo clippy --all-targets -- -D warnings
